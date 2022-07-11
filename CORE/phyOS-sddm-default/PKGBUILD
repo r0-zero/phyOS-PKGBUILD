@@ -1,7 +1,7 @@
-# Maintainer: Arda Atci <arda@phytech.io>
+# Maintainer: Arda Atci <arda@ftlabs.tech>
 pkgname=phyOS-sddm-default
 _destname1="/usr"
-_licensedir="/usr/share/arcolinux/licenses/"
+_licensedir="/usr/share/phyOS/licenses/"
 pkgver=1.0
 pkgrel=0
 pkgdesc="Default sddm theme for phyOS"
