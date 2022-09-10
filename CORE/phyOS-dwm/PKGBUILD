@@ -26,9 +26,8 @@ build() {
 
 package() {
     cd "$pkgname"
-	make PREFIX=/usr DESTDIR="$pkgdir/" install
-}
 
-post_upgrade() {
-    /usr/share/phyos/util-scripts/pOS-powermenu restart
+	make PREFIX=/usr DESTDIR="$pkgdir/" install
+
+    cp -f pdwm "${pkgdir}/etc/xdg/pdwm"
 }
