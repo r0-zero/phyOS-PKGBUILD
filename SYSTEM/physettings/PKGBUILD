@@ -1,14 +1,16 @@
-# Maintainer: Arda Atci<arda@ftlabs.tech>
+# Maintainer: Arda Atci<arda@phyos.su>
 pkgname=physettings
-pkgver=1.0.2
-pkgrel=03
-pkgdesc="System settings TUI application for phyOS"
+_pkgname=physettings-gtk
+pkgver=1.1
+pkgrel=0
+pkgdesc="System settings gtk application for phyOS"
 arch=(x86_64)
-url="https://github.com/FT-Labs/physettings/"
+url="https://github.com/FT-Labs/$_pkgname"
 license=('MIT')
 makedepends=('git' 'make' 'go')
 optdepends=('fonts-phyOS' 'st-phyOS')
 provides=("physettings")
+replaces=("physettings")
 options=('zipman')
 
 prepare() {
@@ -16,12 +18,12 @@ prepare() {
 }
 
 build() {
-	cd "$pkgname"
+	cd "$_pkgname"
     make deps
 	make
 }
 
 package() {
-    cd "$pkgname"
+    cd "$_pkgname"
 	make PREFIX=/usr DESTDIR="$pkgdir/" install
 }
