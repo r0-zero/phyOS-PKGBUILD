@@ -1,15 +1,17 @@
 # Maintainer: Arda Atci<arda@phyos.su>
 pkgname=physettings
 _pkgname=physettings-gtk
-pkgver=1.4
+pkgver=3.0
 pkgrel=1
-pkgdesc="System settings gtk application for phyOS"
+pkgdesc="System settings GTK4 application for phyOS"
 arch=(x86_64)
-url="https://github.com/FT-Labs/$_pkgname"
+url="https://github.com/r0-zero/$_pkgname"
 license=('MIT')
-makedepends=('git' 'make' 'go')
+depends=('gtk4' 'libadwaita')
+makedepends=('git' 'make' 'pkgconf' 'glib2')
 optdepends=('fonts-phyOS' 'st-phyOS')
 provides=("physettings")
+conflicts=("physettings-tui")
 replaces=("physettings")
 options=('zipman')
 
@@ -18,12 +20,18 @@ prepare() {
 }
 
 build() {
-	cd "$_pkgname"
-    make deps
-	make
+  cd "$_pkgname"
+  make
+}
+
+check() {
+  cd "$_pkgname"
+  make test
 }
 
 package() {
-    cd "$_pkgname"
-	make PREFIX=/usr DESTDIR="$pkgdir/" install
+  cd "$_pkgname"
+  make PREFIX=/usr DESTDIR="$pkgdir/" install
+  # pdwm still launches "physettings"
+  ln -s physettings-gtk "$pkgdir/usr/bin/physettings"
 }
