@@ -1,8 +1,8 @@
 # Maintainer: Arda Atci<arda@phyos.su>
 pkgname=physettings
 _pkgname=physettings-gtk
-pkgver=3.0
-pkgrel=2
+pkgver=3.1
+pkgrel=1
 pkgdesc="System settings GTK4 application for phyOS"
 arch=(x86_64)
 url="https://github.com/r0-zero/$_pkgname"
@@ -10,9 +10,12 @@ license=('MIT')
 depends=('gtk4' 'libadwaita')
 makedepends=('git' 'make' 'pkgconf' 'glib2')
 optdepends=('fonts-phyOS' 'st-phyOS'
-             'phyOS-system-scripts: set the wallpaper (pOS-setbg)'
+             'phyOS-system-scripts: wallpaper (pOS-setbg) and password prompt (pOS-askpass)'
              'rofi: rofi colors and power menu on the Appearance page'
-             'phyOS-picom: Compositor page')
+             'phyOS-picom: Compositor page'
+             'plymouth: Boot splash page'
+             'mkinitcpio: rebuild the initramfs after a splash change'
+             'polkit: pkexec when sudo has no password prompt')
 provides=("physettings")
 conflicts=("physettings-tui")
 replaces=("physettings")
