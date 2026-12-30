@@ -1,0 +1,22 @@
+# Maintainer: Arda Atci <arda@ftlabs.tech>
+pkgname=phyOS-plymouth-horizon-theme
+_destname1="/usr"
+_licensedir="/usr/share/phyOS/licenses/"
+pkgver=1.0
+pkgrel=1
+pkgdesc="horizon plymouth theme for phyOS"
+arch=('any')
+url="https://github.com/r0-zero/${pkgname}"
+license=('GPL3')
+depends=('plymouth')
+makedepends=('git')
+options=(!strip !emptydirs)
+replaces=()
+source=(${pkgname}::git+$url)
+sha256sums=('SKIP')
+package() {
+  install -dm755 ${pkgdir}${_licensedir}${pkgname}
+  install -m644  ${srcdir}/${pkgname}/LICENSE ${pkgdir}${_licensedir}${pkgname}
+
+  cp -r ${srcdir}/${pkgname}/${_destname1} ${pkgdir}
+}
