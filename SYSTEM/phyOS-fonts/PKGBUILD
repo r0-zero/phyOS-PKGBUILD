@@ -2,7 +2,7 @@
 
 pkgname=phyOS-fonts
 pkgver=1.4
-pkgrel=02
+pkgrel=03
 _destname1=/usr/share/fonts
 _destname2=/etc/fonts
 pkgdesc="PhyOS system fonts"
