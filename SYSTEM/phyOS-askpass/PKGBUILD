@@ -1,0 +1,32 @@
+# Maintainer: Arda Atci <arda@phyos.su>
+pkgname=phyOS-askpass
+_pkgname=phyos-askpass
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="GTK4 password prompt for sudo -A and ssh on phyOS"
+arch=(x86_64)
+url="https://github.com/r0-zero/phyOS-askpass"
+# the source repo has no LICENSE file yet
+license=('unknown')
+depends=('gtk4' 'libx11')
+makedepends=('git' 'make' 'pkgconf')
+provides=("$_pkgname")
+
+prepare() {
+  git clone $url --depth 1 -b master
+}
+
+build() {
+  cd "$pkgname"
+  make
+}
+
+check() {
+  cd "$pkgname"
+  make test
+}
+
+package() {
+  cd "$pkgname"
+  make PREFIX=/usr DESTDIR="$pkgdir/" install
+}
