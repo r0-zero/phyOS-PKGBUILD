@@ -2,7 +2,7 @@
 pkgname=physettings
 _pkgname=physettings-gtk
 pkgver=3.1
-pkgrel=2
+pkgrel=3
 pkgdesc="System settings GTK4 application for phyOS"
 arch=(x86_64)
 url="https://github.com/r0-zero/$_pkgname"
