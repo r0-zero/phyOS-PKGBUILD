@@ -7,9 +7,9 @@ pkgrel=02
 pkgdesc="An EFI boot manager"
 arch=(any)
 backup=(etc/default/refind)
-url="https://www.github.com/FT-Labs/refind"
+url="https://www.github.com/r0-zero/refind"
 makedepends=(bash dosfstools efibootmgr gnu-efi)
-source=(https://github.com/FT-Labs/refind/releases/download/$pkgver/$pkgbase-$pkgver.tar.gz)
+source=(https://github.com/r0-zero/refind/releases/download/$pkgver/$pkgbase-$pkgver.tar.gz)
 sha256sums=('e765b7a37f8344486f536163183fa7adc83a01b75a4188fb39f17942c79ad66f')
 _arch='x64'
 

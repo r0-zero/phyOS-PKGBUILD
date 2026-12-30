@@ -7,14 +7,14 @@ pkgver=2.6
 pkgrel=04
 pkgdesc="Configuration files for phyOS"
 arch=('x86_64')
-url="https://github.com/FT-Labs/$pkgname"
+url="https://github.com/r0-zero/$pkgname"
 license=('AGPL3')
 makedepends=('git')
 conflicts=("phyOS-sysconfig")
 backup=('etc/pacman.d/gnupg/gpg.conf' 'etc/X11/xorg.conf.d/30-touchpad.conf')
 provides=("${pkgname}")
 options=( !strip !emptydirs )
-source=(${pkgname}::"git+https://github.com/FT-Labs/${pkgname}")
+source=(${pkgname}::"git+https://github.com/r0-zero/${pkgname}")
 sha256sums=('SKIP')
 
 package() {
