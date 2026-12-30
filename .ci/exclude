@@ -1,0 +1,14 @@
+# Package directories and source repositories that the pipeline never builds
+# or tracks. One name per line: a directory under phyOS-PKGBUILD (as it shows
+# in "find", without "./") or a source repository name under r0-zero.
+#
+# Private work stays out of the pipeline entirely.
+ardai
+ardai-learn
+ardai-sync
+ardai-remote
+dotfiles-priv
+# The keyring is signed by hand on the PC, never by CI.
+SERV/phyOS-keyring-20240603
+# Its source repository no longer exists.
+DESKTOP/phyOS-dwm

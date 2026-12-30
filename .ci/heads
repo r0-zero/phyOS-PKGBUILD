@@ -1,0 +1,3 @@
+# Source heads the published packages were built from, written by CI.
+# "<package dir> <commit>". A directory with no line here is recorded on the
+# next run without a rebuild.

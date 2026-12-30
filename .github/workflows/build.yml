@@ -1,0 +1,189 @@
+# Build changed phyOS packages and publish them to r0-zero/phyOS-repo.
+#
+# Triggers:
+#   - push to master here (a PKGBUILD changed),
+#   - every 30 minutes (a tracked r0-zero source repository moved),
+#   - by hand, with an optional list of package directories to force.
+#
+# Required secrets (added by hand, see .ci/README.md):
+#   PHYOS_CI_SIGNING_KEY  ASCII armored secret key that signs packages and db
+#   PHYOS_CI_SIGNING_FPR  its fingerprint
+#   PHYOS_REPO_DEPLOY_KEY SSH private key of a write deploy key on phyOS-repo
+name: Build packages
+
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "Package directories to rebuild, space separated (e.g. DESKTOP/pdwm)"
+        required: false
+        default: ""
+
+# One run at a time, so two runs never race on pkgrel or the repo database.
+concurrency:
+  group: phyos-build
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      builds: ${{ steps.plan.outputs.builds }}
+      seeds: ${{ steps.plan.outputs.seeds }}
+    steps:
+      - name: Install tools
+        run: pacman -Syu --noconfirm --needed git jq curl >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the published database
+        run: |
+          curl -fsSL -o /tmp/phyOS-repo.db.tar.gz \
+            https://raw.githubusercontent.com/r0-zero/phyOS-repo/master/x86_64/phyOS-repo.db.tar.gz
+      - id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          FORCE: ${{ github.event.inputs.packages }}
+          REPO_DB: /tmp/phyOS-repo.db.tar.gz
+          OUT: /tmp/plan
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          .ci/plan.sh
+          echo "matrix=$(cat /tmp/plan/matrix.json)" >>"$GITHUB_OUTPUT"
+          echo "builds=$(jq '.include | length' /tmp/plan/matrix.json)" >>"$GITHUB_OUTPUT"
+          echo "seeds=$(grep -c . /tmp/plan/seeds || true)" >>"$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: /tmp/plan/seeds
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.builds != '0'
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: build ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (no key present)
+        env:
+          DIR: ${{ matrix.dir }}
+          PKGREL: ${{ matrix.pkgrel }}
+        run: .ci/build.sh "$DIR" "$PKGREL" /tmp/out
+      - name: Record what was built
+        env:
+          DIR: ${{ matrix.dir }}
+          PKGREL: ${{ matrix.pkgrel }}
+          HEAD: ${{ matrix.head }}
+        run: |
+          echo "$DIR $PKGREL $HEAD" >/tmp/out/meta
+          echo "name=$(echo "$DIR" | tr '/' '_')" >>"$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pkg-${{ env.name }}
+          path: /tmp/out/
+
+  publish:
+    needs: [plan, build]
+    # Run when something built (even if some builds failed) or heads were seeded.
+    if: >-
+      always() && needs.plan.result == 'success' &&
+      (needs.plan.outputs.builds != '0' || needs.plan.outputs.seeds != '0')
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    # Protect the signing key: add required reviewers to this environment if
+    # every publish should wait for a click.
+    environment: phyos-repo
+    permissions:
+      contents: write
+    steps:
+      - name: Install tools
+        run: pacman -Syu --noconfirm --needed git openssh gnupg >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/artifacts
+      - name: Import the signing key
+        env:
+          KEY: ${{ secrets.PHYOS_CI_SIGNING_KEY }}
+        run: |
+          gpg --batch --import SERV/phyOS-keyring-20240603/phyOS.gpg
+          printf '%s\n' "$KEY" | gpg --batch --import
+      - name: Check out phyOS-repo over SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.PHYOS_REPO_DEPLOY_KEY }}
+        run: |
+          install -dm700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" >~/.ssh/phyos_repo
+          chmod 600 ~/.ssh/phyos_repo
+          ssh-keyscan github.com >>~/.ssh/known_hosts 2>/dev/null
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/phyos_repo -o IdentitiesOnly=yes"
+          git clone --depth 1 git@github.com:r0-zero/phyOS-repo.git /tmp/phyOS-repo
+      - name: Sign and add to the database
+        env:
+          ARTIFACTS: /tmp/artifacts
+          REPO_DIR: /tmp/phyOS-repo
+          GPGKEY: ${{ secrets.PHYOS_CI_SIGNING_FPR }}
+          SEEDS: /tmp/artifacts/plan/seeds
+          PUBLISHED: /tmp/published
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          .ci/publish.sh
+      - name: Push phyOS-repo
+        run: |
+          [ -s /tmp/published ] || exit 0
+          cd /tmp/phyOS-repo
+          git config user.name "phyOS CI"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A x86_64
+          git commit -q -m "CI: $(awk '{print $2" "$3}' /tmp/published | paste -sd, - | sed 's/,/, /g')"
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/phyos_repo -o IdentitiesOnly=yes"
+          git push origin master
+      - name: Record pkgrel and source heads in phyOS-PKGBUILD
+        run: |
+          git config user.name "phyOS CI"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .ci/heads $(awk '{print $1"/PKGBUILD"}' /tmp/published | sort -u)
+          git diff --cached --quiet && exit 0
+          if [ -s /tmp/published ]; then
+            msg="CI: published $(awk '{print $2" "$3}' /tmp/published | paste -sd, - | sed 's/,/, /g')"
+          else
+            msg="CI: record source heads"
+          fi
+          git commit -q -m "$msg"
+          # A push from GITHUB_TOKEN does not start another run.
+          for i in 1 2 3; do
+            git pull --rebase -q origin master && git push origin HEAD:master && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Wait for GitHub Pages to serve the new database
+        if: always()
+        run: |
+          [ -s /tmp/published ] || exit 0
+          want="$(sha256sum /tmp/phyOS-repo/x86_64/phyOS-repo.db.tar.gz | cut -d' ' -f1)"
+          for i in $(seq 1 40); do
+            got="$(curl -fsSL https://r0-zero.github.io/phyOS-repo/x86_64/phyOS-repo.db.tar.gz | sha256sum | cut -d' ' -f1)"
+            [ "$got" = "$want" ] && echo "Pages serves the new database" && exit 0
+            sleep 15
+          done
+          echo "::warning::Pages still serves the old database after 10 minutes; check the Pages deploy in phyOS-repo Actions"
+      - name: Remove the keys
+        if: always()
+        run: rm -rf ~/.ssh/phyos_repo ~/.gnupg
