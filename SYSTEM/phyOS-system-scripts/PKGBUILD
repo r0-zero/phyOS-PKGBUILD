@@ -6,14 +6,14 @@ pkgver=3.0
 pkgrel=06
 pkgdesc="Scripts & utilities for phyOS"
 arch=('x86_64')
-url="https://github.com/FT-Labs/$pkgname"
+url="https://github.com/r0-zero/$pkgname"
 license=('GPL3')
 depends=('gum')
 makedepends=('git')
 conflicts=("phyOS-system-scripts")
 provides=("${pkgname}")
 options=( !strip !emptydirs )
-source=(${pkgname}::"git+https://github.com/FT-Labs/${pkgname}")
+source=(${pkgname}::"git+https://github.com/r0-zero/${pkgname}")
 sha256sums=('SKIP')
 
 package() {

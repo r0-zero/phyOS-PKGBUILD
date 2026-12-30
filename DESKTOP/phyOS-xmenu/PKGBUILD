@@ -4,14 +4,14 @@ pkgver=1
 pkgrel=2
 pkgdesc="xmenu build for phyOS"
 arch=(x86_64)
-url="git://github.com/FT-Labs/xmenu-phyOS"
+url="https://github.com/r0-zero/phyOS-xmenu"
 license=('MIT')
 depends=('imlib2' 'libxft' 'libxinerama' 'freetype2' 'libxcb' 'fontconfig')
 makedepends=('git' 'make')
 provides=("xmenu")
 conflicts=("xmenu")
 options=('zipman')
-source=('git+https://github.com/FT-Labs/phyOS-xmenu')
+source=('git+https://github.com/r0-zero/phyOS-xmenu')
 md5sums=('SKIP')
 
 build() {

@@ -7,13 +7,13 @@ pkgver=2.0
 pkgrel=05
 pkgdesc="Installation files for phyOS"
 arch=('any')
-url="https://github.com/FT-Labs/phyOS-sysinstall"
+url="https://github.com/r0-zero/phyOS-sysinstall"
 license=('AGPL3')
 makedepends=('git')
 depends=()
 provides=("${pkgname}")
 options=(!strip !emptydirs)
-source=(${pkgname}::"git+https://github.com/FT-Labs/${pkgname}")
+source=(${pkgname}::"git+https://github.com/r0-zero/${pkgname}")
 sha256sums=('SKIP')
 package() {
   install -dm755 "$pkgdir/$_licensedir/$pkgname"

@@ -9,14 +9,14 @@ pkgver=1.5
 pkgrel=04
 pkgdesc="phyOS systemd services"
 arch=('any')
-url="https://github.com/FT-Labs/phyOS-systemd-services"
+url="https://github.com/r0-zero/phyOS-systemd-services"
 license=('GPL3')
 makedepends=('git')
 conflicts=("phyOS-systemd-services")
 provides=("${pkgname}")
 options=(!strip !emptydirs)
 optdepends=('phyOS-sysconf')
-source=(${pkgname}::"git+https://github.com/FT-Labs/${pkgname}.git")
+source=(${pkgname}::"git+https://github.com/r0-zero/${pkgname}.git")
 sha256sums=('SKIP')
 package() {
 	install -dm755 ${pkgdir}${_licensedir}${pkgname}
