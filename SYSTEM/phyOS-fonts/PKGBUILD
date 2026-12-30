@@ -2,12 +2,12 @@
 
 pkgname=phyOS-fonts
 pkgver=1.4
-pkgrel=0
+pkgrel=02
 _destname1=/usr/share/fonts
 _destname2=/etc/fonts
 pkgdesc="PhyOS system fonts"
 arch=(any)
-depends=(fontconfig xorg-font-util)
+depends=(fontconfig xorg-font-util noto-fonts-emoji)
 conflicts=()
 source=("git+https://github.com/FT-Labs/phyOS-fonts")
 md5sums=('SKIP')
