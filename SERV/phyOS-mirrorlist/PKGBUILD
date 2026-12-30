@@ -3,8 +3,8 @@
 pkgname=phyOS-mirrorlist
 _destname1="/etc/pacman.d/"
 _licensedir="/usr/share/phyOS/licenses/"
-pkgver=07.2024
-pkgrel=0
+pkgver=24.06
+pkgrel=2
 pkgdesc="phyOS mirrorlist for use by pacman"
 arch=('any')
 url="https://github.com/r0-zero/phyOS-pkgbuild/SERV/phyOS-mirrorlist"
@@ -15,7 +15,7 @@ provides=("${pkgname}")
 source=('phyOS-mirrorlist'
         'LICENSE')
 
-sha256sums=('84e81375341f7f1b9f0eb32cbc25ec58c5dddccee55e539d2645e8c5d9fae954'
+sha256sums=('6a60218287d856bf932afb32d63656fff0ac842399f5ae7a3f06b7287a8daa7d'
             'e1c0ad728983d8a57335e52cf1064f1affd1d454173d8cebd3ed8b4a72b48704')
 
 package() {
