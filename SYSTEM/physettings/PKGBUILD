@@ -2,12 +2,12 @@
 pkgname=physettings
 _pkgname=physettings-gtk
 pkgver=3.1
-pkgrel=1
+pkgrel=2
 pkgdesc="System settings GTK4 application for phyOS"
 arch=(x86_64)
 url="https://github.com/r0-zero/$_pkgname"
 license=('MIT')
-depends=('gtk4' 'libadwaita')
+depends=('gtk4' 'libadwaita' 'fontconfig')
 makedepends=('git' 'make' 'pkgconf' 'glib2')
 optdepends=('fonts-phyOS' 'st-phyOS'
              'phyOS-system-scripts: wallpaper (pOS-setbg) and password prompt (pOS-askpass)'
