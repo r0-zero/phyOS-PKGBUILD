@@ -6,7 +6,8 @@
 
 pkgname=phyOS-dunst
 pkgver=1.9.3
-pkgrel=0
+_branch=master
+pkgrel=1
 pkgdesc="Modified (dunst) dynamic notification-daemon for phyOS"
 url="https://dunst-project.org/"
 _url="https://github.com/r0-zero/phyOS-dunst"
@@ -21,17 +22,18 @@ provides=('notification-daemon')
 options=('debug')
 
 prepare() {
-	git clone $_url --depth 1 -b $pkgver
+	git clone $_url --depth 1 -b $_branch
 }
 
 build() {
   cd "$pkgname"
-  make PREFIX=/usr SYSCONFDIR=/etc X11INC=/usr/include/X11 X11LIB=/usr/lib/X11 all
+  # a shallow clone has no tag for git describe, so pass the version
+  make VERSION=$pkgver PREFIX=/usr SYSCONFDIR=/etc X11INC=/usr/include/X11 X11LIB=/usr/lib/X11 all
 }
 
 package() {
   cd "$pkgname"
-  make DESTDIR="$pkgdir" SYSCONFDIR=/etc PREFIX=/usr install
+  make VERSION=$pkgver DESTDIR="$pkgdir" SYSCONFDIR=/etc PREFIX=/usr install
   install -Dm755 dunstify "$pkgdir"/usr/bin/dunstify
   install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
 }
