@@ -2,7 +2,7 @@
 pkgname=pdwm
 pkgver=1.4
 _branch=pdwm
-pkgrel=13
+pkgrel=14
 pkgdesc="pdwm window manager for phyOS"
 arch=(x86_64)
 url="https://github.com/r0-zero/pdwm/"
