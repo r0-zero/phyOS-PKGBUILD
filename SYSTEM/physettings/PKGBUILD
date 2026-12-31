@@ -2,7 +2,7 @@
 pkgname=physettings
 _pkgname=physettings-gtk
 pkgver=3.1
-pkgrel=4
+pkgrel=5
 pkgdesc="System settings GTK4 application for phyOS"
 arch=(x86_64)
 url="https://github.com/r0-zero/$_pkgname"
@@ -12,6 +12,7 @@ makedepends=('git' 'make' 'pkgconf' 'glib2')
 optdepends=('fonts-phyOS' 'st-phyOS'
              'phyOS-system-scripts: wallpaper (pOS-setbg) and password prompt (pOS-askpass)'
              'rofi: rofi colors and power menu on the Appearance page'
+             'phyOS-powermenu: GTK power menu on the Appearance page'
              'phyOS-picom: Compositor page'
              'plymouth: Boot splash page'
              'grub: GRUB theme tab on the Boot page (grub-mkconfig)'

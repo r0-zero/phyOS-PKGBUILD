@@ -1,0 +1,33 @@
+# Maintainer: Arda Atci <arda@phyos.su>
+pkgname=phyOS-powermenu
+_pkgname=phyos-powermenu
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="GTK4 power menu for phyOS"
+arch=(x86_64)
+url="https://github.com/r0-zero/phyOS-powermenu"
+# the source repo has no LICENSE file yet
+license=('unknown')
+depends=('gtk4' 'libx11')
+makedepends=('git' 'make' 'pkgconf')
+optdepends=('lightdm: dm-tool for the Lock button')
+provides=("$_pkgname")
+
+prepare() {
+  git clone $url --depth 1 -b master
+}
+
+build() {
+  cd "$pkgname"
+  make
+}
+
+check() {
+  cd "$pkgname"
+  make test
+}
+
+package() {
+  cd "$pkgname"
+  make PREFIX=/usr DESTDIR="$pkgdir/" install
+}
