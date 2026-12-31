@@ -7,7 +7,7 @@
 pkgname=phyOS-dunst
 pkgver=1.9.3
 _branch=master
-pkgrel=1
+pkgrel=2
 pkgdesc="Modified (dunst) dynamic notification-daemon for phyOS"
 url="https://dunst-project.org/"
 _url="https://github.com/r0-zero/phyOS-dunst"
@@ -16,7 +16,9 @@ license=('BSD')
 conflicts=('dunst')
 depends=('libxinerama' 'dbus' 'systemd' 'wayland' 'libxss' 'pango' 'gdk-pixbuf2' 'libxrandr' 'glib2')
 makedepends=('libnotify')
-optdepends=('libnotify: dunstify')
+optdepends=('libnotify: dunstify'
+            'inter-font: text font of the Reactor look'
+            'ttf-jetbrains-mono: large text of the position notifications')
 backup=('etc/dunst/dunstrc')
 provides=('notification-daemon')
 options=('debug')
