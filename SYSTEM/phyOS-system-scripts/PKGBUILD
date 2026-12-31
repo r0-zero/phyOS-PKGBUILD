@@ -3,14 +3,15 @@ pkgname=phyOS-system-scripts
 _destname1="/usr"
 _licensedir="/usr/share/phyOS/licenses/"
 pkgver=3.0
-pkgrel=09
+pkgrel=10
 pkgdesc="Scripts & utilities for phyOS"
 arch=('x86_64')
 url="https://github.com/r0-zero/$pkgname"
 license=('GPL3')
 depends=('gum' 'phyOS-askpass')
 makedepends=('git')
-optdepends=('pacman-contrib: checkupdates for the pOS-updates block'
+optdepends=('phyOS-powermenu: GTK menu for pOS-powermenu (rofi menu without it)'
+            'pacman-contrib: checkupdates for the pOS-updates block'
             'playerctl: pOS-media block'
             'bluez-utils: bluetoothctl for the pOS-bluetooth block'
             'libpulse: pactl for the pOS-mic block'
