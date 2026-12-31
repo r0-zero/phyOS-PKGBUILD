@@ -1,7 +1,7 @@
 # Maintainer: Arda Atci <arda@phyos.su>
 pkgname=pdwmbar
 pkgver=0.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Three part GTK4 bar for pdwm"
 arch=(x86_64)
 url="https://github.com/r0-zero/pdwmbar"
@@ -9,7 +9,8 @@ url="https://github.com/r0-zero/pdwmbar"
 license=('unknown')
 depends=('gtk4' 'json-glib' 'libx11' 'libxext')
 makedepends=('git' 'make' 'pkgconf' 'glib2')
-optdepends=('pdwm: the window manager this bar talks to')
+optdepends=('pdwm: the window manager this bar talks to'
+            'libpulse: pactl, so the volume block follows volume changes')
 
 prepare() {
   git clone $url --depth 1 -b master

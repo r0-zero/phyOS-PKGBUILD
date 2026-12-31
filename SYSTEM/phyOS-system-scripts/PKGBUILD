@@ -3,13 +3,23 @@ pkgname=phyOS-system-scripts
 _destname1="/usr"
 _licensedir="/usr/share/phyOS/licenses/"
 pkgver=3.0
-pkgrel=07
+pkgrel=08
 pkgdesc="Scripts & utilities for phyOS"
 arch=('x86_64')
 url="https://github.com/r0-zero/$pkgname"
 license=('GPL3')
 depends=('gum' 'phyOS-askpass')
 makedepends=('git')
+optdepends=('pacman-contrib: checkupdates for the pOS-updates block'
+            'playerctl: pOS-media block'
+            'bluez-utils: bluetoothctl for the pOS-bluetooth block'
+            'libpulse: pactl for the pOS-mic block'
+            'nvidia-utils: nvidia-smi for the pOS-gpu block on NVIDIA (AMD needs nothing)'
+            'brightnessctl: pOS-backlight block'
+            'xorg-setxkbmap: pOS-kbd block'
+            'networkmanager: nmcli for the pOS-vpn block'
+            'tailscale: tailscale in the pOS-vpn block'
+            'libnotify: notify-send when a block is clicked')
 conflicts=("phyOS-system-scripts")
 provides=("${pkgname}")
 options=( !strip !emptydirs )
