@@ -1,7 +1,7 @@
 # Maintainer: Arda Atci <arda@phyos.su>
 pkgname=pdwmbar
 pkgver=0.1.0
-pkgrel=5
+pkgrel=6
 pkgdesc="Three part GTK4 bar for pdwm"
 arch=(x86_64)
 url="https://github.com/r0-zero/pdwmbar"
